@@ -1,0 +1,282 @@
+---
+title: "Azure App Service Builder"
+episodeNumber: 47
+date: "2026-11-24"
+youtubeId: "2yJvKFF3ems"
+duration: "42:48"
+blurb: "Jordan Selig, a product manager on Azure App Service, demos App Service Builder, the Ignite release built so agents can build, deploy, and run apps from an external portal. Mike and Jordan cover GitHub and zip deploy, preview environments, and why Jordan calls it the successor to Azure Static Web Apps."
+tags: ["app service builder", "azure", "static web apps", "agents", "github"]
+guest: "Jordan Selig"
+guestRole: "Product manager, Azure App Service"
+guestLinkedIn: "https://www.linkedin.com/in/jordan-selig/"
+chapters:
+  - { t: 0, label: "intro" }
+  - { t: 228, label: "a platform built for agents" }
+  - { t: 388, label: "the external builder portal" }
+  - { t: 506, label: "static web apps and app shapes" }
+  - { t: 728, label: "github deploy or zip upload" }
+  - { t: 895, label: "templates, postgres, and sandboxes" }
+  - { t: 1168, label: "auth and the first deploy" }
+  - { t: 1516, label: "copilot preview environments" }
+  - { t: 1996, label: "scale, logs, and connections" }
+  - { t: 2238, label: "wrap up" }
+transcript:
+  - { t: 13, text: "Hello everyone and welcome back to the Agentic Thinking podcast. I'm with a Microsoft PM Jordan from the Microsoft side of things. Jordan, welcome to the show. I'm really happy to have you here" }
+  - { t: 23, text: "to talk about this really new software that was just released at Microsoft Ignite called I think it's I think I'm going to get it the Azure App Service Builder is the full name of the" }
+  - { t: 33, text: "application and then I think we're kind of just going by App Service Builder. You don't really need to have the word Azure in there, but it's it's hosted on Azure. that is the the landscape here. Jordan, welcome to the show." }
+  - { t: 43, text: "Give us a quick introduction. What are you doing and let's just talk about this new service you provided. Yeah, thank you for having me. I'm a bit exhausted. I just got back from Ignite about two days ago early in" }
+  - { t: 53, text: "the morning and took a red eye and I'm still not caught up from a week of just sessions running around and the stress of announcing and releasing a a new service. if I look" }
+  - { t: 64, text: "a little tired or a little stressed out I'm still I'm still recovering here, but I'm going to do my best to to evangelize this this new service that we released. Excellent. And as you said, I am a product manager" }
+  - { t: 75, text: "with Azure App Service. I've been on the team for about five and a half years . the last five or years have been on the App Service that you may already use" }
+  - { t: 85, text: "and love. App Service Builder is a brand new service that we have been working on for about the last six to eight months. it's just amazing how fast you can build an entire service" }
+  - { t: 95, text: "this these days Yeah. with the help of AI. We are using AI to the full extent to build this service. Love it. yeah, it's called App Service Builder." }
+  - { t: 106, text: "it's nothing the current App Service that today. the only reason we have App Service in the name there is because of branding and marketing and legal and I don't want to go into those issues. but we are" }
+  - { t: 116, text: "under the App Service umbrella, but we are a brand new service and a brand-new experience, and we're hoping to attract pretty much a brand-new customer base to Azure and" }
+  - { t: 126, text: "our service is there. This is one thing I want to point out is as I as a I come from the Power BI fabric world, very much a data developer and been building Power" }
+  - { t: 136, text: "BI reports, semantic models and data systems. I am fully AI peeled. I am all in on the AI world. This is this is why we have this agentic thinking podcast. we're thinking agentically around how do we" }
+  - { t: 147, text: "build things. I have been building with Jordan for a number of weeks . I guess I can formally say that. I've been providing feedback on the product. I've been working with the team. Love it." }
+  - { t: 157, text: "Absolutely love it. It's cool. I can step in with my agents. It knows how to build things. There's a great onboarding page for agents to read up and understand how to build and develop things. with minimal effort from my" }
+  - { t: 168, text: "side, I'm able to build some pretty incredible applications and we'll probably get into some of these things that I'm creating and I'll I'll try and share some links eventually for people to to interact with some of the apps" }
+  - { t: 178, text: "that I'm creating today, but I fully believe this Azure App Service, this is really incredible, very easy to build and this is going to open up this is going to democratize" }
+  - { t: 189, text: "app building to a broader audience. You're not going to need to know all the technical bits of how to to build write code and deploy things. The agents are going to help us immensely here and" }
+  - { t: 200, text: "we'll be able to give more trust to our agents to get a good result and build good apps without a lot of extra effort. Jordan, with this, let's go over to your slide deck and then let's go through your slides" }
+  - { t: 210, text: "and do some demo stuff here and let's show the audience what is this brand-new service. Let's go in here. Jumping in. Yeah. I don't have too many slides and I'm" }
+  - { t: 220, text: "reusing these that I used at Ignite last week. if there's any branding around Ignite, just , I'm stealing it. But yeah, App Service Builder. I'm going to be calling it Builder just to keep it" }
+  - { t: 230, text: "simple. It's a platform that has been completely built for agents to be able to build and then deploy and run your" }
+  - { t: 240, text: "applications. It may look familiar to some services that you may be using to host your apps. I'm not going to mention any names, but some of these new Neo Cloud" }
+  - { t: 250, text: "and new services that have popped up recently that just make hosting your apps really easy. You don't need a full, you don't need to be familiar with the whole Azure ecosystem or any other hyperscalers. , this is" }
+  - { t: 262, text: "Microsoft and Azure's attempt at entering that landscape. it's a brand new service, App Service Builder. , you may think we're we're" }
+  - { t: 272, text: "coming in a little late to the game and already have these very established services, but in my opinion, I don't really think . , we've learned what all these other companies have done. We've seen how" }
+  - { t: 282, text: "they've built their products and, you know, to be honest, we have tried to improve all of the things that they have been lacking from our opinion. And" }
+  - { t: 292, text: "additionally, the landscape of just agentic building and agents, it just changes fast. even though, , we're a year or two behind some of those other two" }
+  - { t: 303, text: "services in terms of when we've introduced this, things have changed much in the last couple weeks that we're not behind. We've optimized this service for the latest and greatest ways, the latest models, , just" }
+  - { t: 315, text: "everything that we need to do to let agents be successful on our platform. We are considering that every single day. And we even have a whole initiative on our team. It's , how do we make sure that agents are successful? And" }
+  - { t: 325, text: "one, , ridiculous example is our docs are optimized for agents to be able to read them. We know people reading our docs. We know, , agents are the ones that are using it. we've built" }
+  - { t: 335, text: "in a way for agents to easily grab the markdown version of our docs they don't have to scan through, , all this HTML and nonsense that would just get in the way of them being fast." }
+  - { t: 346, text: "small things that, that's what we're thinking of when we're trying to optimize this service to make it the best place to run and build your apps. I can I can attest to this exactly cuz" }
+  - { t: 356, text: "my agents have had absolutely no issue and I can throw at the and you and to be honest, in the documentation, it 's there's a single page that says, agents, start" }
+  - { t: 366, text: "here. that's that's the page I give my agents and they know exactly what to build. kudos to the team for really taking an agent first approach for development. Super helpful and it shows." }
+  - { t: 377, text: "It really shows that you're adding real value to us as developers and making it very easy for us to step into. This is awesome. Yeah. I think the next thing in here is" }
+  - { t: 388, text: "just some demos. I'm just going to close out of this and we can just go straight to do demos. . the first thing I'm going to do is take you to the App Service Builder" }
+  - { t: 399, text: "portal. I'll make it a little bigger. Is that big enough for you? Yeah, that's good. . this is our portal. it's external from the Azure portal and if you've been" }
+  - { t: 410, text: "using Azure the last year or two, you'll know that there are a ton of external portals just because it's much easier for services to release their products externally and potentially" }
+  - { t: 420, text: "later on move into the Azure portal or not depending on, , what the customer base wants. but for us using an external portal just makes things easier and we can iterate faster and we" }
+  - { t: 430, text: "can make it more unique and not have to follow all of the the standard patterns and frameworks that the Azure portal requires. external portal builder.appservice.azure.com." }
+  - { t: 441, text: "It's it's a bit of a mouthful. . we do have links to share at the the end of the session. but this is our external portal and you can see I already have a ton of apps deployed here." }
+  - { t: 451, text: "Love it. Because as the product manager, I need to do a lot of testing and and validation. Sure. I'm going to show you how easy it is to just create an app. And the idea is, ," }
+  - { t: 462, text: "if you already have an app built, if you have a GitHub repo, Builder makes it extremely easier easy to go from, you know, built app to" }
+  - { t: 472, text: "live running application. And that doesn't mean you can't start from scratch and , vibe code your app and then get it running on Builder. we have a canvas, we have skills that can help you" }
+  - { t: 483, text: "build your app in a way that it's optimized for running on Builder. but the idea here is that is that Builder allows you to take care of your existing apps and just easily get them up in the cloud. , another example is" }
+  - { t: 493, text: "if you've just been vibe coding and you want to share your apps, quickly and easily, you just need somewhere to share them, put them on Builder. It's super quick and you you'll do it just I'm" }
+  - { t: 503, text: "showing . Let me ask a couple of questions here. I'm going to ask a couple of technical pieces. We're saying the word app, and I think we might need to define this a couple different ways for people and people to engage with what that means." }
+  - { t: 514, text: "There's a trend of this static web app mentality. And then there are apps that we have to your point, some of the traditional apps that have a server or a back end or something that a VM that runs unsupported that as" }
+  - { t: 525, text: ". Does this service only support one or both or multiples of this? , maybe we can clarify that for our audience. What kind When you say the word app, what do we mean specifically by app?" }
+  - { t: 537, text: "our bread and butter to to start with are these static web apps, these HTML-based very simple apps. And that's, there's a service in Azure called Azure Static Web Apps." }
+  - { t: 548, text: "And we believe this is the successor to that. , Azure Static Static Web Apps has been around for a while, but if you've been paying attention, there just hasn't been too many updates to it. , we just haven't wanted to invest money" }
+  - { t: 559, text: "in that. We want to build something new and more exciting. , App Service Builder is the the logical successor to Azure Static Web Apps. , and I'm not announcing any retirements or anything or end of life or any any" }
+  - { t: 570, text: "services. This is just what we envision as an improvement. , if you have apps running on Azure Static Web Apps, we want to encourage you to check this out, see if your apps can run here. ," }
+  - { t: 581, text: "that's that's one thing. In addition to static web apps, we also do support apps , currently just one with a front end and a back end, but we plan on having , additional app" }
+  - { t: 591, text: "types including front end and multiple back ends, front end with an embedded function. , we want this to be the home to all of your app types, but we have to start small and get the the simple" }
+  - { t: 602, text: "things . our docs do tell you here are the supported app shapes and frameworks that you can use. Awesome. check that out, see if your app fits in" }
+  - { t: 612, text: "the current supported frameworks. If it does not, put in a feature request. , we have a link for our blog. We're trying to be extremely transparent with, you know, our feature requests, our road" }
+  - { t: 622, text: "map, , allowing people to vote on features. if there's anything that you want, create a feature request, vote on it, comment, share it with people, make sure that they upvote it that I" }
+  - { t: 632, text: "can help prioritize it with the team. we're a very small team. I'm trying to get more engineers, trying to get more, , hands on keyboard to to build for us. But we do have to prioritize. , , help us" }
+  - { t: 642, text: "prioritize. We want to build this for you. I'll also make a note here to the community. The community, you guys need to engage with this. , the more you use this, the more you engage and ," }
+  - { t: 652, text: "give notes to Jordan and let us know on the on the blog and comment on things, the more attraction we get for these kinds of services. One, I'll just say I love the reason this. I'm using a ton of" }
+  - { t: 662, text: "static web apps. We built a ton of these things already. I love the service that that Azure's already provided and seeing the evolution into this new platform. Big win for me. community, it's up to you to really push this forward and make" }
+  - { t: 672, text: "sure we can gain more traction here , and develop this way. I think you're I think you're going to love using this. Already I'm greatly adopting this and thinking this is this is the way to be in and build moving forward. Sorry. Back" }
+  - { t: 683, text: "to you and and going through the create builder app here. All . I'm going to show you after I get this kicked off because it does take about a minute, which is super fast, but" }
+  - { t: 693, text: "I'm going to get this kicked off and then I'm going to show you , one specific thing that allows apps to run on builder. , but as I was saying before we went into that that little tangent, ," }
+  - { t: 703, text: "apps that run on builder, , there's there's nothing really special except this one little thing. But we have skills and a canvas and our CLI to help get your app up and running on" }
+  - { t: 714, text: "builder. hopefully it's a very seamless process and , , that 's the goal, make it as smooth and as seamless as possible. I'll get into that while this is deploying. I just want to get that kicked off." }
+  - { t: 725, text: "you don't have to wait for it. . I the only thing I've done far is I've hit the create button in the the portal. And you'll see two options here. One of them is how should we deploy your" }
+  - { t: 735, text: "app? Should we let Builder handle it? Which means we connect to your GitHub repo and we install a GitHub app, which is just giving the platform permissions to access your code and and deploy from" }
+  - { t: 745, text: "your repo. Or we have a zip deploy feature. this is was something that was highly requested from us because certain enterprise customers don't have access to GitHub. they're not allowed to install GitHub apps in their repos, and" }
+  - { t: 757, text: "they just want a quick and easy way to zip up their app and then upload it to the platform it gets deployed. zip deploy option is great if you have, Azure DevOps or certain pipelines that you need to inject" }
+  - { t: 770, text: "your app into and run all your checks and get it deployed somewhere. it's super fast. It works. Our bread and butter is this one on the left, let Builder handle it. but again, we're we're building this for you. The zip" }
+  - { t: 780, text: "deploy was something that was highly requested, and we made it happen within a couple days. Awesome. . I'm going to use the GitHub let Builder handle option." }
+  - { t: 792, text: "And it's going to ask to connect my my GitHub account. Use my personal one. This is easy, by the way. I love the fact how fast this is. you're dropping in. Super easy to again," }
+  - { t: 804, text: "build repos. GitHub has become my social media platform of choice at this point. I I read, I build, everything I do is on GitHub. if you're not building on that GitHub platform, it's the place to" }
+  - { t: 815, text: "be . Yep. We're even putting our documentation our our internal team will build demos, will build design docs, and we'll put them in" }
+  - { t: 825, text: "GitHub. And the fact that agents can build us a really nice HTML-based interactive design doc rather than writing up a Word doc, that all goes in GitHub. And then we use things" }
+  - { t: 835, text: "GitHub Pages or my team is even deploying these HTML-based design docs on Builder that we can, , review Dude, that's cool. design. really cool. Check it out. I love that you're dogfooding your own" }
+  - { t: 846, text: "system. your everything is around your own application. That's awesome. The the blog that I've shared with you, that's running on Builder, and I can even show you the architecture for that in a couple minutes. And I wrote a blog for it last week, we we" }
+  - { t: 856, text: "can go into that too. , I do want to go into that because it shows off some features that I want to talk about. , we will do that. Love it. Wonderful. But , I've been I've been dog fooding the product. We believe in it." }
+  - { t: 865, text: "that just shows that we want you to use it too. . , creating an app. , we have a bunch of templates that you can start with. , we're just going to keep adding to this library of templates." }
+  - { t: 876, text: "these are some of the frameworks that we were talking about earlier that are supported on the platform. A lot of these are just, , standalone apps. , but we have a couple at the bottom here and I'm going to continue adding to to this. But, you" }
+  - { t: 887, text: "know, app plus Azure resource. , here we have storage, Postgres, stuff that. And one thing that I do want to call out, , and this is, , for future versions of Builder," }
+  - { t: 899, text: "we plan on having built-in primitives. a built-in database, built-in storage, built-in cache directly in the platform that you never have to leave the platform to build your your full stack app." }
+  - { t: 910, text: "And the reason we don't have that yet is because we are not database experts. , a little little note here, we're we're working with the Azure Postgres team internally to build an" }
+  - { t: 920, text: "offering on our platform we can have a hardened, ready to go database inside Builder. And the cool thing about having these" }
+  - { t: 930, text: "primitives and then also living within side Azure and the Azure ecosystem, , and eventually having things VNET integration and private endpoints, which we don't have yet, but they're coming in the next few weeks," }
+  - { t: 940, text: "if you ever outgrow our, , you know, our platform version of our database, migrating to full scale Azure Postgres is supposed to be seamless and we're going to make it as seamless as" }
+  - { t: 950, text: "possible. , one of the benefits of using a service this that's already in Azure rather than say some of our competitors where you're you're outside of the Azure ecosystem, if you ever outgrow their built-in database," }
+  - { t: 962, text: "Yep. you're going to have to figure out that whole story. It's not impossible, but it's just not easy. And if you're not a trained, , operations cloud ops DevOps, Yeah." }
+  - { t: 972, text: "Can I ask one question? , you're you're saying Postgres a lot and I and apps and particularly agents seem to love Postgres moving forward. this may be you can say no and or hang on, this is not a good question" }
+  - { t: 982, text: "this time, but I know that Horizon DB was also recently announced at Ignite. You're saying Postgres, but are you also saying Horizon DB or is it one of the same or you're really saying a a specific distribution of" }
+  - { t: 994, text: "Postgres for and not Horizon DB? For it's For it's a very specific version of Postgres. We're working with the Azure Postgres team. They are building a" }
+  - { t: 1005, text: "version of Postgres to a new tier of Postgres to run on the same platform that App Service Builder runs on. And I didn't mention that" }
+  - { t: 1016, text: "App Service Builder runs on Azure Container Apps sandboxes. . it's this new compute primitive that Azure built which was supposed to be more of an" }
+  - { t: 1026, text: "internal thing, but we realized external customers want these micro VMs that spin up rapidly that are secure and isolated. Customers wanted those as . we made that available to" }
+  - { t: 1036, text: "customers. check out ACA sandboxes if you want that experience. a lot of Microsoft services are built on top of that. Foundry agent service, App" }
+  - { t: 1047, text: "Service Builder, I'm blanking on the others, but there's been a number that have built been built on top of that. it just makes things for us super easy, super fast. and" }
+  - { t: 1057, text: "Postgres is building an offering on it and because it's built on the same, infrastructure, it's going to make it really easy for us to integrate. little insider information there. it's on our roadmap I'm" }
+  - { t: 1068, text: "not, , sharing anything that's NDA or I said, our roadmap is very public. I want everyone to know what's coming and get excited for that stuff. The link for the Azure Container Apps" }
+  - { t: 1079, text: "is also here as . I grabbed that real quick and I have ACA and it's the Container Apps is in the chat window as . if you want to learn more about that as , it's in the chat. Go check that out. Sorry, back to you." }
+  - { t: 1089, text: "It's the sandboxes, ACA sandboxes. ACA has a number of services under it. They have ACA Express, ACA the regular ACA, and then sandboxes is the new" }
+  - { t: 1099, text: "offering. . Got it. I'll put that one down there, too. . yeah, we could have started from a template, and starting from templates great. , this can get" }
+  - { t: 1109, text: "up and running, and then you can just when you click one of these templates, it'll tell you to to fork the repo. once this is deployed, you'll be able to, , clone that down to your local coding agents or however you" }
+  - { t: 1121, text: "work locally and, , start customizing from there. this is a great way if you're starting from complete scratch and you want to start from something that, , works and runs on Builder, start from" }
+  - { t: 1131, text: "one of our templates. . I'm going to pick one of my repos because I already prepared this ahead of time. And we'll give it a second here to find" }
+  - { t: 1141, text: "all them, and I have a lot. And I'm going to use this previous one. And I'm going to use my main branch. And this is just checking if I have the" }
+  - { t: 1151, text: "GitHub app installed already in that repo, and I do because I've done this demo before. but if I didn't, it would just prompt me to go to my repo and install this app. It's all guided. you just have" }
+  - { t: 1161, text: "to give the app permissions in your repo. . Makes sense. And I'm going to turn off authentication because we don't need that. but as a Microsoft internal, I'm required to have" }
+  - { t: 1172, text: "authentication turned on. turning it on is extremely easy. You turn it on, and you tell it which entities are allowed to access your app. . That's how easy enabling auth is on our" }
+  - { t: 1184, text: "platform. Love it. And this is a very that's a playbook that's very closely related to the Azure Static Web Apps. There's also a GitHub and an Microsoft Entra ID kind" }
+  - { t: 1194, text: "of connector there as for all the the regular SWAs. and maybe in one of the things that has been my pain point in the past around the SWAs, which I think this is potentially going to" }
+  - { t: 1204, text: "solve is eventually we're going to want more extensibility than beyond just the GitHub in the Microsoft side of things. for those of you who are not building apps, authentication is by far the most" }
+  - { t: 1215, text: "difficult part of building an app, getting all of it working correctly, getting user information in all it's just hard to do, and that's is one of them you've got to do it . This" }
+  - { t: 1225, text: "is one area of your app you just don't want to flub up and having a nice guided experience here of making this easy to use is really really useful and my team has" }
+  - { t: 1236, text: "found this immeasurably valuable using this this part of the feature of the app. looking forward to seeing where this goes. Would love to see more identity providers than just the two. Those are a great starting point but" }
+  - { t: 1247, text: "again I'm not trying to I'm not trying to give you a road map but I'm just saying I love what you're doing here. This is really useful. And I'd tell you create a feature request and" }
+  - { t: 1257, text: "sounds good. [laughter] No I'll go I'll go submit some more. If you were to look at app service you know I said we're trying to get parity with static web apps first just we" }
+  - { t: 1267, text: "can encourage those customers to use our our product but app service has a ton of identity providers all the ones that you would ever use Google meta Apple" }
+  - { t: 1279, text: "everything. eventually the idea is we do have parity with app service as but we're we're starting with just achieving static web apps first. Sure. I'm going to turn that off" }
+  - { t: 1289, text: "and click next and I'm just going to take the name here. This is my private sub. Put it in this region. we are deploying Azure resources behind the scenes. You don't have to deal with" }
+  - { t: 1300, text: "those as part of this experience. You can go into the Azure portal and see these resources if you wanted to but you really never have to leave our external portal especially if you're not really familiar with the Azure ecosystem and" }
+  - { t: 1311, text: "all that. we've tried to just you know the bare minimum of what's needed here. You need a resource group. You need a region. anyway we tried to abstract as much" }
+  - { t: 1321, text: "as possible. Love it. And here's a quick review and I will create and deploy. what this is doing is it's creating those Azure resources for me" }
+  - { t: 1332, text: "and then it's going to go build and deploy my app. You can see here. We can follow along and this is just going to take about 30 seconds. I don't want to sit here watching it. I" }
+  - { t: 1342, text: "just want to show you one thing while that's happening but you can already see things moving fast. I'll say this for for reason. It's fast. , I have been making multiple apps. Again, most of my" }
+  - { t: 1352, text: "apps are fairly simple, ? I'm I'm testing this stuff out. I'm just trying to push the periphery of what can be built here. But doggone it, this thing can really rip out an app. It builds things quickly, things happen" }
+  - { t: 1362, text: "very easily. this part maybe this is a conceptual piece, ? Jordan, as we as we think about the agentic world and what it means to build agentic things" }
+  - { t: 1373, text: "the traditional developer cycle has been bring down code, work on local host, do a bunch of work, be done and push it up, ? That that's been the path." }
+  - { t: 1383, text: "with the agentic space, not every agent has its own access to a VM. Not every agent has access to things that are there as . there's also this" }
+  - { t: 1393, text: "new I think we're I think we're trying to push and pull on this new developer cycle. , what does it mean to build with an agent? Can the agent just build the whole app and then go to the actual" }
+  - { t: 1404, text: "URL of the development or the dev URL to go do things? And I think I think what we're saying here is I think our development systems are going to start shifting." }
+  - { t: 1414, text: "We're going to start changing a little bit. And and maybe Jordan, that's where you were going with this. I'll I'll kick it back to you, but maybe give me some more details there. Yeah, exactly. the demo I'm going to show in a second" }
+  - { t: 1424, text: "here is exactly that. you don't need to work locally anymore. And one of the the ideas is things may work locally, but when you start having more" }
+  - { t: 1434, text: "complex integrations with other services Yes. working locally and getting things to run locally, it doesn't add much value. It's harder and it doesn't add much value. Things need to run where you're going to run your app" }
+  - { t: 1444, text: "eventually. being able to build and test directly in the cloud is the true benefit and what Builder allows. And the demo I'm doing today is" }
+  - { t: 1454, text: "extremely simple, but I'm just trying to show a point and just move quickly. But this extends way beyond what what I'm going to be showing. . as you saw within" }
+  - { t: 1466, text: "30 seconds of you talking, it did we saw this. And then I have the app running here. And again, it's welcome to Ignite because I built this last week for Ignite. and this QR code takes you to the" }
+  - { t: 1478, text: "blog that we'll share you later as . I'm going to save the part I was going to show while you were just talking because I'll I'll kick off the next part of the demo. I'm sorry. [laughter] No, no, no. I'm leading the witness a little too" }
+  - { t: 1488, text: "hard here. No, no, no. , it's good during live demos you need , you know, interludes A little back and forth. Yeah, , it's perfect. . this is the app. it's running. And here's our our" }
+  - { t: 1501, text: "portal. It's very simple. You can see a very simple architecture here for this app. it's just a front end. . . what I'm going to do is take you" }
+  - { t: 1512, text: "over to the GitHub Copilot app. And don't mind how messy mine is. I have a lot going on . ." }
+  - { t: 1524, text: "as we were talking, , being able to prototype and build directly in the cloud is the, , one of the true benefits of Builder. I'm I'm just going to run this prompt and then I'll tell you what I'm doing here." }
+  - { t: 1534, text: "Sure. the prompt I'm asking for is I'm just saying I'm doing a demo make this quick. I'm telling Copilot to open three separate PRs" }
+  - { t: 1544, text: "with , design changes for this simple app that I built. . I could do this locally. I could tell it to, , give me three different" }
+  - { t: 1554, text: "versions of this app and show it to me. For me to view those three changes, it would be a pain just because I have to, , run each I have to change branches and, , run each version. it's a pain." }
+  - { t: 1565, text: "What I'm doing is and I let me not forget to turn this on it happens. Turn on preview environments. Oh, nice. before the PRs open. . I caught" }
+  - { t: 1577, text: "[laughter] it. I caught it in time. , as the I told Copilot I said create these PRs. as these PRs get created with these changes," }
+  - { t: 1588, text: "Builder is going to automatically create preview environments. you can see I don't have any preview environments. I only have my my main environment. , it's automatically going to create these PRs and the the preview environments for those PRs" }
+  - { t: 1599, text: "you can see live the the three options that Copilot's going to create for me for the, , the just the UI changes for the app. Sure. this" }
+  - { t: 1609, text: "should take less than 2 minutes. I've done this live and it doesn't take that long. It just depends on how fast Copilot wants to work. one of my jokes last week was, you know, it's not an ignite session without" }
+  - { t: 1619, text: "some live vibe coding and , things can potentially go wrong. , we'll see how this goes. hopefully it's it's opened up. It's three child sessions here," }
+  - { t: 1630, text: "doing its thing. It's building. , while this thing is cooking here, I want to I want to I think I need to emphasize how important this is, ? I I don't think people understand when in an app development cycle or world," }
+  - { t: 1641, text: "when you build PR branches, when you get things going as it's building things, the preview environments are important. And one thing I'll just kind of note here is there's a security risk. If you're building apps locally on your" }
+  - { t: 1652, text: "machine and you have a .env file that needs to be used to run something locally on your machine, any of the secrets you contain in that .env, your agent can see it. Your agent can use" }
+  - { t: 1663, text: "them. And that's almost exposing those secrets or tokens directly to your agent. , make sure you trust your agent. Make sure you have, you know, enterprise licensing in in place" }
+  - { t: 1673, text: "that way you feel comfortable sending agents sensitive things. But when we're building here , with that we have preview environments, you can set up your app. You can set up all your" }
+  - { t: 1683, text: "environment secrets. All those things. And this is this is I think a fundamental shift in developer thinking because we're not used to think this way. We're used to thinking in the env always being part of your project" }
+  - { t: 1693, text: "file. And then in even internally, I have a team of engineers, , all of us need to have the same env file because we all need to connect to the the service and run localhost. , I believe all of this can be just" }
+  - { t: 1704, text: "configured in the service. And each one of these preview environments can be a different codebase, different set of functions, different set of, , all the things that are required to run the app." }
+  - { t: 1715, text: "But you're no longer sharing secrets and env files between all your engineers. , is that also the vibe here as ? Exactly. , preview environments just make the the dev lifecycle super easy" }
+  - { t: 1726, text: "and it allows you to, , easily share what you've built with others without having, , the joke online with Vibe Coders is , , you you copy and paste your localhost" }
+  - { t: 1736, text: "URL and send it to someone and that's not what you do anymore. you can send a real URL that anyone can access. You can set up auth for those different PR environments and, you" }
+  - { t: 1746, text: "know, protect those. it's great. One thing I do want to point out is, , these PR environments we don't have them public yet and it's you can know about them, but you can't" }
+  - { t: 1756, text: "use them yet just cuz we're trying to make sure we get these . There's some trick There's some tricky parts with managed identity and how variables and connections are shared across different environments. we're we're we're focusing really hard to make sure" }
+  - { t: 1766, text: "we get that piece , you can't use this yet. but it will be available soon and, this is a true, , value prop of our platform. I love it. Totally agree with this." }
+  - { t: 1776, text: "while we were talking, I opened up the three PRs here. You can see we have 13, 14, and 15 and each one of them has a link here to the deployment." }
+  - { t: 1788, text: "here's one. That one's not too much of a change. It's hard to see what that is. There was no lines in the background. The other ones had line Yeah, the other one has lines back there. This one has, , some colors up" }
+  - { t: 1799, text: "here. I can show the original one. . Yeah. I can help them do a great job of making these two different, but there there are very slight differences. , I just want to run fast. But imagine" }
+  - { t: 1809, text: "the changes were more significant, then, imagine the value. , the one that was obviously different was was this one. we can we can merge this." }
+  - { t: 1819, text: "From merge. And if I go back to Builder here, you can see here are my three environments. The branch for 15 just closed. That why that one disappeared." }
+  - { t: 1829, text: "Yep. and if I go back to the overview, you should see it building again automatically and it's deploying that change and that change will be live in a second here." }
+  - { t: 1839, text: "Sweet. I'll be able to refresh this is my production one. I'll be able to refresh this and we'll see that change. This is cool. the the the ease of what you're moving between you're" }
+  - { t: 1849, text: "you're flying between App Service Builder, GitHub, branches, all another maybe keynote here is as I've been building with agents, the" }
+  - { t: 1860, text: "continuous integration and the continuous deployment is important. You never build an app with agents without one having Git in place. That's a number one no-brainer." }
+  - { t: 1870, text: "Then behind that is you have to have your CI/CD set up smooth. It's got to be easy to to work with. And there we go. Boom, apps built. You've got the new version here. But having the continuous integration and continuous deployment" }
+  - { t: 1880, text: "with agents, this is an essential a foundational element. You must know how to do this because it makes this whole building with agents experience" }
+  - { t: 1890, text: "way more useful to you. And and one other piece Builder manages the deployment pipeline for you. You don't have to do anything. We handle the CI" }
+  - { t: 1901, text: "for you. We see everything. If you want to build your own pipelines, that's where we have the the zip deploy option. And maybe in the future if we do have a lot of requests for" }
+  - { t: 1911, text: "customizing our build pipelines and all that, maybe that's something we consider. But for the the hobbyist, the the Vibe Coder, we just want to do it all for you. Yeah, that's great." }
+  - { t: 1921, text: "Love it. there there's a whole lot of other buttons there on the hand on the left hand side. you've done a little bit of architecture overview. yeah, What the heck are all these other things" }
+  - { t: 1931, text: "down here? versions, we have rollback. If you don't the the version just created, I can roll back to our old version and within a minute we will get" }
+  - { t: 1942, text: "Nice. version back. you can see it's provisioning . If I go back to the overview, it should say it's provisioning again. Wow. And this should take just a second because it's just provisioning" }
+  - { t: 1952, text: "an old deployment. That's wild. , very cool. And how does how does that work with that's an old version, that's also looking at an old commit on the old" }
+  - { t: 1963, text: "branch potentially. , how does that that allows you to roll back in your changes, ? we're back to the previous change. However, , your branch your your" }
+  - { t: 1973, text: "version branch is still ahead of where this where the other deployment was, ? . , , you don't have to manage that piece, but if you have a change that you don't , You can roll back pieces." }
+  - { t: 1983, text: "easy to roll back. Love it. . we have about five or minutes before I need to jump for the day. let's get through some stuff quickly here." }
+  - { t: 1993, text: "Sounds good. Scaling, , we have auto scaling . We've minimized what you or we've restricted what you can do here just because the service is currently in" }
+  - { t: 2003, text: "public preview and it's free. We don't have billing in place. , but once we do have full billing, , we will allow you to scale these different components if you have, , your front end, your API," }
+  - { t: 2013, text: "we'll allow you to independently scale these components. , and one of the cool things about Builder is things scale to zero. when you're Love it. not using your app, you will not be charged. Love it." }
+  - { t: 2023, text: "Very different than traditional app service where you have to pay for an app service plan and there's a fixed fee for that. , you know, if you have, , if if you want that the the pricing to" }
+  - { t: 2033, text: "be consistent, if exactly what your traffic and load is going to be, app service is a great offering for you. But if you want scale to zero, , app service can't do that. It's going to cost more money. app service Builder" }
+  - { t: 2044, text: "is the place for you. that's really cool. Love it. Variables, I don't have any set here, but this is where you would add your environment variables for your app. log stream, obviously we, ," }
+  - { t: 2054, text: "your logs, we want to make that visible and agents can can find these logs with our CLI and our docs can point agents to how to use these to help debug." }
+  - { t: 2064, text: "and then console identity, this is for managed identity for being able to connect your app securely to , for your app to access other resources using this concept from Azure" }
+  - { t: 2074, text: "managed identity. . Authentication settings. before we run out of time, I want to show you another app here, , to show you another cool feature. I'm going to change to a different subscription" }
+  - { t: 2084, text: "where I have the blog running. Let's just build a blog. Oh, there we go. we've got some things going on." }
+  - { t: 2094, text: "Yeah. we are dog fooding our own products. I am hosting our blog on App Service Builder. And the feature I want to show" }
+  - { t: 2104, text: "you here is our connections feature. our blog is a very simple site, but it's also connected to a Postgres database in Azure that we can track," }
+  - { t: 2114, text: "view counts, for example. if you look at our blog I don't have I don't have it pulled up but it does show the view counts for each post. That's being tracked with an API and being stored in" }
+  - { t: 2126, text: "Postgres. And we've made it extremely easy to add connections to external Azure services directly in our portal." }
+  - { t: 2136, text: "if you use this experience to add a service connection to your app, it'll show up in the architecture view here. if you don't use this connections" }
+  - { t: 2146, text: "experience or if your service is not listed here yet, you can obviously add your connection with the variables. That's standard practice." }
+  - { t: 2156, text: "but it won't show up in this architecture diagram. adding a connection here is as simple as, you know, adding a name and then selecting an existing resource that you might" }
+  - { t: 2166, text: "have. And then we are using the recommended practice, best practice for connecting resources. we're using managed identity. We don't want to deal with variables, but , we handle" }
+  - { t: 2178, text: "all the variables in the background for you. You just have to tell us certain values and we were able to pull, for example, the connector namespace here, the the runtime URL for that." }
+  - { t: 2188, text: "I'm not going to add this, but connecting resources is is super simple. Use this experience. If you don't see the resource that you need in this list and I have a couple more in the queue that are going to be added soon," }
+  - { t: 2198, text: "again, create a feature request and we will get it added here. Absolutely love this. This is very thought out. I love all the integrations between these" }
+  - { t: 2208, text: "different pieces. You're solving a lot of pain points around managed identities between different services. useful. That's one that I'm really really looking forward to." }
+  - { t: 2218, text: "I'm This is incredible. The service is is phenomenal. I love what you're building here. Everyone needs to start getting a little bit more engaged with this. I think you're going to love this" }
+  - { t: 2228, text: "service. And also you can directly give a feedback away here at at the builder on this website URL link. if you want to check this out, here's the link." }
+  - { t: 2239, text: "We have the blog is already been in in the comments. It's also in the comments down below. Jordan, I do know you need to run. I do want to say thank you much for a whirlwind demo of what this application is. We're going to heavily" }
+  - { t: 2249, text: "push this on our channels. If you build with agents, this is something you need to pay attention to and this service is absolutely incredible. Jordan, any final thoughts as we wrap here?" }
+  - { t: 2259, text: "We want you to use this service. We are building this for you. seriously, give us feedback. Watch our roadmap, vote on features. we want to make this something that" }
+  - { t: 2270, text: "you use. We have a team dedicated to there's there's no structure with our team. It's we just want to build whatever people are asking for. And I'm looking for that feedback. give me feedback and we" }
+  - { t: 2281, text: "will do what what you want here. thanks for having me. Happy to come back again and show updates, you know whatever we can. I'm I'm trying my best to get this [laughter]" }
+  - { t: 2291, text: "service out there. . All , excellent. , I'm going to I'm definitely going to go provide my own feedback. A lot of my feedback is I want all my data living back inside Microsoft Fabric. I'm looking forward" }
+  - { t: 2301, text: "to let's talk about Horizon DB. Let's talk about Fabric as a backend. That that seems this makes a lot of sense for what we're building here. It gives us just one more successful route to go build apps on top of our existing" }
+  - { t: 2312, text: "Power BI and Fabric data. Jordan, thank you much. I really appreciate your time today. Thank you for carving out some time to talk us about the demo. This is awesome. Let's have you back on the show again." }
+  - { t: 2322, text: "Let do another one when you come out with some other great features. Thank you all for listening. We hope you found this informative. And with that, we'll see you all next time. Thanks." }
+  - { t: 2339, text: "Feed scream the robots coming for the job. Doom post stacking in in the [singing] community mob." }
+  - { t: 2351, text: "I breeze over the model. Build the next measure. Good work still needs a human hand on the lever. Scroll past [music] the panic open desktop again." }
+  - { t: 2362, text: "Ship the thing that helps a real person in. Chill [music] everybody and I'm not worried about the future. Chill everybody keep shipping while the room is bro. [music]" }
+  - { t: 2375, text: "Chill everybody and I'm not worried about the future. Chill everybody [music] keep shipping while the room is bro." }
+  - { t: 2387, text: "Our eye moves fast and the headlines get loud. [music] Leadership thinks magic when they open the cloud. Reality is crab reviews in a clear design. Worry less, ship more. Leave [music] the panic behind. Claw dashboards, fabric gaps and" }
+  - { t: 2398, text: "noise won't quit. [music] I learned the new tools and I still on my bit. Chill everybody and I'm not not worried about [music] the future." }
+  - { t: 2412, text: "Chill everybody keep shipping while the room is bro. Chill [music] everybody and I'm not not worried about the future." }
+  - { t: 2423, text: "Chill everybody keep shipping while the room is bro. Not worried about the future if I keep getting better. Chill everybody. We rise [music] together. Meme of the terrified" }
+  - { t: 2434, text: "analyst hiding from the bot. I get it. I felt it then I chose my shot. Stay curious, [music] stay calm, stay close to the data." }
+  - { t: 2449, text: "Fear sells clicks but skill pays later. Chill [music] everybody and I'm not worried about the future. Chill, [music] everybody, keep shipping while the rumors prowl." }
+  - { t: 2461, text: "Chill, everybody, and I'm [music] not worried about the future. Chill, everybody, keep shipping while the rumors prowl. [music]" }
+  - { t: 2474, text: "Fear sells clicks, but skill pays the rent. Stay calm, stay [music] curious, stay competent. Everyday advancements, every stay of work, don't freeze in the meme. Light [music] up the murk." }
+  - { t: 2490, text: "What's with the doom posting? [music] Everybody asks. I answer with a model and a clean set of tasks. Senior leaders [music] want a button that invests a chart. I give them trust and a thoughtful start. [music]" }
+  - { t: 2507, text: "Chiller, buddy, [music] the future's not a threat. It's another tool set we haven't mastered yet. Chill, [music] everybody, I'm not worried about the future." }
+  - { t: 2519, text: "Chill, everybody, keep shipping while the rumors prowl. [music] Chill, everybody, I'm not worried about the future." }
+  - { t: 2530, text: "[music] Chill, everybody, keep shipping while the rumors prowl. Chill, [music] everybody, breathe and build." }
+  - { t: 2544, text: "Chill, everybody, let the panic yield. [music]" }
+
+---
+
+## Summary
+
+Jordan Selig, a product manager on Azure App Service, joins Mike to demo App Service Builder, a new service released at Microsoft Ignite. It is not the App Service people already use. Jordan says the shared name is branding, marketing, and legal, and the product is a separate experience aimed at a new Azure audience. The service runs in an external portal at builder.appservice.azure.com so the team can ship without the Azure portal's patterns, and it is built for agents to build, deploy, and run apps. Jordan shows a create flow from GitHub or a zip upload, templates, and a GitHub Copilot demo that opens three pull requests with preview environments he says are not public yet. They also talk through Azure Static Web Apps, a planned Postgres primitive on Azure Container Apps sandboxes, scale to zero versus an App Service plan, and the connections experience the team uses to host its own blog.
+
+## Key Takeaways
+
+- ▸ App Service Builder is a new Ignite service under the App Service umbrella, not the App Service customers already run. It lives outside the Azure portal at builder.appservice.azure.com so the team can iterate faster and skip the portal's standard frameworks.
+- ▸ The platform is built for agents. Jordan says the docs are written so an agent can fetch markdown instead of scraping HTML, and Mike gives his agents the single page that says agents should start there.
+- ▸ The first supported shape is static web apps, which Jordan calls the logical successor to Azure Static Web Apps. He is not announcing a retirement or end of life. A front end plus one back end works today. More shapes, including multiple back ends or an embedded function, are planned, and unsupported frameworks should be filed as feature requests on the blog so the small team can prioritize them.
+- ▸ Create an app by letting Builder install a GitHub app on the repo, or by zip deploy when an enterprise cannot use GitHub. Templates can be forked as a known-good start. Built-in database, storage, and cache are on the roadmap. For now the database work is a specific Postgres tier with the Azure Postgres team, on the same Azure Container Apps sandboxes Builder runs on, not Horizon DB. VNet integration and private endpoints are not available yet. Jordan says they are coming in the next few weeks, with a path to full Azure Postgres if an app outgrows the built-in database.
+- ▸ Authentication is a toggle for which identities can reach the app. The team is matching Static Web Apps first, which is the GitHub and Microsoft Entra ID path Mike already uses. Jordan says classic App Service has more identity providers and that parity is later. He tells Mike to file a feature request.
+- ▸ In the demo, GitHub Copilot opens three pull requests and Builder is set to create a preview environment for each one, so the changes can be reviewed on a real URL instead of localhost. Jordan says those preview environments are not public yet because managed identity and how variables and connections are shared across environments still need work. Builder manages the pipeline. Zip deploy is there if you want your own. The service is in a free public preview with no billing, and scale controls are restricted. Jordan says apps scale to zero, so an idle app is not charged the way an App Service plan is. The portal also has rollback, environment variables, a log stream agents can reach through the CLI, managed identity, and a connections experience. The team blog runs on Builder and stores view counts in Azure Postgres through that flow.
+
+## Links
+
+- ▸ [App Service Builder](https://builder.appservice.azure.com/?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261124)
+- ▸ [Introducing App Service Builder](https://builder.appservice.azure.com/blog/posts/introducing-app-service-builder.html?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261124)
+- ▸ [App Service Builder overview](https://learn.microsoft.com/en-us/azure/app-service/app-service-builder-overview?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261124)
