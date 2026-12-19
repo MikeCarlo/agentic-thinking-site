@@ -1,0 +1,358 @@
+---
+title: "Power BI Desktop Apps Intro"
+episodeNumber: 48
+date: "2026-12-09"
+youtubeId: "Yu6CucNTwzU"
+duration: "58:02"
+blurb: "Stephen Godderidge, a Microsoft product manager working on Power BI Desktop for Apps, demos how analysts can build and publish Fabric Apps directly from Power BI Desktop without touching a terminal. Mike and Stephen cover connecting semantic models, inspecting generated DAX in VS Code, zero-token visual edits, publishing to Pro workspaces with Horizon DB, and community Fabric Ideas to upvote."
+tags: ["power bi", "fabric apps", "rayfin", "github copilot", "agents"]
+guest: "Stephen Godderidge"
+guestRole: "Product manager, Power BI Desktop for Apps"
+guestLinkedIn: "https://www.linkedin.com/in/sgodderidge/"
+chapters:
+  - { t: 0, label: "intro" }
+  - { t: 244, label: "opening power bi desktop for apps" }
+  - { t: 550, label: "semantic models and agent focus" }
+  - { t: 902, label: "github copilot and other ai providers" }
+  - { t: 1166, label: "local files, rayfin.yaml, and build packages" }
+  - { t: 1562, label: "inspecting generated dax and vs code" }
+  - { t: 1800, label: "edit pane and no-token visual tweaks" }
+  - { t: 2162, label: "responsive layouts and custom components" }
+  - { t: 2407, label: "publishing to pro workspaces and horizon db" }
+  - { t: 3158, label: "wrap up" }
+transcript:
+  - { t: 14, text: "Hello and and welcome back to our Agentic Thinking Show. I have a really special treat for you today. Today I'm with Stephen. Hello Stephen. Hey, how's it going Mike? Always good to be with you. We are here to talk about an exciting" }
+  - { t: 25, text: "new feature that was announced at Microsoft Ignite. We are getting the official release of PowerBI fabric apps that can be built in" }
+  - { t: 35, text: "PowerBI desktop. This is really exciting. I'm thrilled about it. I just did I was just at a Power Conference, out in Prague, and we did an 8 hour" }
+  - { t: 46, text: "training session, and, and two hours of my initial session were just: let's get into desktop, let's go build an app, let's write some prompts. And I was pleasantly surprised with the" }
+  - { t: 57, text: "experience. It was really easy to install what we needed to install. It it ran out of the box. there was some permission things we had to turn on. We'll talk about that in the show. But then once you get everything" }
+  - { t: 68, text: "set up, it ran smooth and I got a really good-look report and you're building automatic light and dark modes with things. This is amazing. All . Stephen, what are you doing in this" }
+  - { t: 78, text: "project? What's your role here? Give us a little heads up. What is going on with fabric apps and what is this change with desktop? Yeah. Yeah. Yeah. yeah, first of all, thanks for having me on the show. I'm" }
+  - { t: 88, text: "big fan obviously. Always enjoying talking to you, Mike. , appreciate it. Yeah, I'm I'm a product manager at Microsoft and specifically for the last, several months, we've been" }
+  - { t: 98, text: "focused completely on shipping this new app experience called PowerBI Desktop for apps. Yeah. and really this came from an idea where when we launched Fabric Apps" }
+  - { t: 108, text: "back in June, we got a lot of feedback where a lot of the users were saying, I don't know what a terminal is. What's node, ? And , a lot of these analysts" }
+  - { t: 119, text: "that are traditionally been visualizing data in PowerBI wanted to take advantage of fabric apps for more of their more app focused use cases, but there were many technical" }
+  - { t: 129, text: "barriers to doing that. We said, \"What if we could just make it a simple experience you could download and take advantage of fabric apps and everything that come with fabric apps?\" that's" }
+  - { t: 139, text: "the vision that we got behind. We're really excited to share this first version with the the world, to speak. The team behind it was awesome in shipping things. , and" }
+  - { t: 149, text: "I I think Will's I've already seen a lot of really interesting apps that people have built. It's been fun to see the community get engaged here. I I'm going to I'm going to jump" }
+  - { t: 159, text: "on that bandwagon away. Again, I haven't been using desktop for apps, but on the PowerBI tips website, which I will throw out there to everyone here on the call, I have an entire rayfin game." }
+  - { t: 171, text: "the code name essentially for for fabric apps is Rayfin. Rayfin was the original code name that came out. I think it was in March it was announced. I think it was at build" }
+  - { t: 181, text: "or some very early on in the year. I can't remember. I think it was maybe build was where it was occurring. But yep at build. That being said, I was all on board. I thought this was cool. And I have" }
+  - { t: 191, text: "built a dance revolution game. I have a Mario runner game where you go around you go around. It's I don't know if you for those of you in the PowerBI community, you may remember pageionated report bearer. in our" }
+  - { t: 203, text: "Mario Runner game, you can jump around and collect rows of data and then you land on a printer at the end instead of jumping on the flag pole and then it says pixel perfect report printed, you know, things and your details." }
+  - { t: 214, text: "I'll put the games if you want to check them out. They are Rayfin games. These are all working in fabric. I'm servicing all of these applications directly through Rayfin" }
+  - { t: 224, text: "today currently. These are some really silly examples, but I also want to want to call out they're fun. And the idea here is you need to be more bold" }
+  - { t: 234, text: "in what you create. Be more ambitious on what's possible . And we'll probably talk about this later as you as you get into a bit more, but I feel the five minutes to wow" }
+  - { t: 244, text: "measurement with PowerBI reports has shifted. You still have five minutes to wow, but it's all built in apps . and apps can be much more polished, do" }
+  - { t: 254, text: "many more things that are really, really exciting, things you normally wouldn't do in PowerBI reports. , with that being said, no more talk. [laughter] Let's jump in. Stephen, , can we share your screen and get going?" }
+  - { t: 264, text: "Yeah, of course. I think that'd be great. let me pull it up here for you. Stephen, here's your screen. I see that you have PowerBI desktop freshly opened. Yep. Give us a walk through. Yeah. Yeah. , as you mentioned," }
+  - { t: 274, text: "there's some settings that we need to to enable here. , maybe I'll show this first, but we see this report app button open. And then before we get there, in order to see it , because we" }
+  - { t: 284, text: "shipped early, it's a preview feature. once the settings pane opens here, we'll be able to go into preview features, scroll all the way to the bottom, and then you'll see this PowerBI" }
+  - { t: 294, text: "desktop for apps. with that button checked, I'm going to just hit cancel because I already had it checked. , we'll start to see both. When you have a PowerBI report open, in the top" }
+  - { t: 305, text: "hand corner you'll see this New Report app button, but then also from this main screen when you first open, you'll see this button. And really the only difference between the two is, if I" }
+  - { t: 315, text: "click this, it will just open PowerBI desktop for apps this new experience and we'll get to that in a second , completely blank and fresh. Whereas if I have a PowerBI report open and I click," }
+  - { t: 326, text: "let's go ahead, I'm going to open a revenue opportunity ities. I believe this is a sample PowerBI report. Hopefully, it opens rather quickly. , but once I click this report app button," }
+  - { t: 338, text: "it'll ask me and walk me through the publish flow. one thing without going through too much, it'll say to use this reports data in a fabric app, publish the report" }
+  - { t: 348, text: "first or open PowerBI desktop for apps without publishing. And the the point with that is in order to build apps are web apps and the data needs" }
+  - { t: 358, text: "to live in a place that you can access on the web if it's in your laptop you know you can't build a web app against that. I'm going to go ahead and hit open without publishing to just make it a little bit easier or faster here for" }
+  - { t: 369, text: "the demo. But if I had published and walk through that flow we would have already seen that the semantic model gets attached into the chat. And we'll talk about how you can" }
+  - { t: 379, text: "do that here. But in this experience, I have what app do you what app do you want to create? And we have this standard git data flow for those of you who are familiar with that in PowerBI desktop. But you'll be able to" }
+  - { t: 390, text: "click through find any workspace that you have access to that lives inside of the service and then you get to choose which" }
+  - { t: 400, text: "which semantic model and that attaches it into the agentic context. then I can specifically ask for an app built on that semantic model. , if I have, , let's say we have a" }
+  - { t: 412, text: "a semantic model that we use across our team for any of these different use cases, I can go through and , use that in multiple different applications. And , that is something" }
+  - { t: 422, text: "I want to highlight with PowerBI reports, ? Reports contain semantic models, but with apps, the semantic model and the or the semantic model and the app are separate, and that allows" }
+  - { t: 433, text: "you to build multiple apps on the same semantic layer across; it also allows you to build a single app with many semantic models. Semantic models. Yeah, this is cool." }
+  - { t: 444, text: "Yeah. Yeah. It's neat. You could have many you're you're attaching things here. , you just again, you don't have to do it, but I'm just saying for for for argument sake here, you could have gone back in and" }
+  - { t: 454, text: "asked for other semantic models. , for those of for customers who are looking at multiple domains or you have different semantic models that handle, maybe this is operations and" }
+  - { t: 464, text: "maybe this is sales. Maybe you want an app that brings a little bit of data from both. And one thing I'll point out here, I don't know u if you've read the post from Alex Dupler. He's another Microsoft employee. Yeah. And Alex did a" }
+  - { t: 475, text: "really interesting job of talking about how do you summarize data and bring it into apps versus reports because in reports you get a semantic model and from that semantic model you get one" }
+  - { t: 486, text: "visual with one data query. But with apps, we tilt that on its head and say, , we could have one visual servicing , or one data query" }
+  - { t: 497, text: "servicing many visuals and the. in in the app, you can do some, , invisual calculations in the app to make it more efficient, or to do zoom in zoom, out" }
+  - { t: 507, text: "type features of, , \"Hey, I'm going to zoom out on my data and run a whole different set of queries than when I zoom in,\" to then save more, , efficiency on the semantic model. , this opens" }
+  - { t: 517, text: "up a ton of more data integration issues that you can resolve here that you couldn't typically do inside Harbia Desktop, which is awesome to see this is coming. The" }
+  - { t: 529, text: "community hasn't even figured out how to use this yet. It's it's new. It's we don't know what's possible. We're still trying to figure it out. Yeah. And honestly, a lot of these best practices can still be discovered," }
+  - { t: 539, text: "I would say, and we're still in your organization. Yeah. because there is more flexibility. You get to solve or be more creative in the way that you solve problems. But" }
+  - { t: 550, text: "that also means that there's other downsides that you need to watch out for, ? And if you are, for example, telling an agent just make sure all the numbers go up," }
+  - { t: 560, text: "? [clears throat] it can it'll do [laughter] it will do that for you. unfortunately, ? there's a a lot of the verification that is comes with the semantic layer and that's" }
+  - { t: 570, text: "really why we're excited to have that semantic layer to say these are the measures this is the business definition that everybody's invested in already and you can build apps" }
+  - { t: 580, text: "against that sure Satya Nadella has been on several podcasts and just focused on, , how important that is because of, the agentic trust that you need in order to still, , have the" }
+  - { t: 592, text: "flexibility and power of AI but the trusts that, , you're not fudging the numbers, you're not, you know, , going off the rails, to speak. and I'm really" }
+  - { t: 602, text: "excited for everything that the community has done here. without going into it too much, we won't build a full application today, but you know having a prompt here is helpful." }
+  - { t: 612, text: "But if I wanted to, I could also upload files, ? I you telling this this idea of I am an analyst. I" }
+  - { t: 622, text: "have a business question that I'm trying to answer, or an application use case that I'm trying to achieve. , typically I will have wanted to think through that problem, define that problem, , and then best case scenario" }
+  - { t: 635, text: "I've written a document. , that can be a markdown, it could be a text file u. Many people refer to these documents as specs, but essentially just saying, \"Hey agent, here's more context,\" I don't" }
+  - { t: 646, text: "have to necessarily just write it inside of this, , inside of this chat window, but I can add more context here. Another thing that could be helpful is if you add more screenshots to different" }
+  - { t: 657, text: "reports that you . If you say, \"Hey, I saw this guy Mike Carlo made this really awesome report and I want to make one that looks that, ?\" , you could do that very" }
+  - { t: 667, text: "easily by just simply uploading files. I'm going to add another trick here as because I I was experimenting with this one as . Yeah, you can do images. , I build these things called scrims, , a background" }
+  - { t: 677, text: "image for a report. And you could even have background images or artifacts or assets you want to bring to the app, ? Think about , hey, I want to have a certain color palette or I want to have a certain , , bit of" }
+  - { t: 686, text: "JSON that describes the color palettes and hex code or something that. What we were doing in our in our class, which we uploaded a number of images to your point, but then we also added , hey, here's some images and" }
+  - { t: 697, text: "these are the backgrounds we may want to use for some of the visuals. Oh, by the way, here's the position of where those visuals need to live on in a JSON file. And it linked out. Hey, here's the image. Here's the frames or" }
+  - { t: 709, text: "the positioning of where I want things to go. , in this situation, you can use an agent to help you build the background images, build the positioning, and then you can give all that positioning information here. And" }
+  - { t: 721, text: "the the language we were using in the in the in the conference was the agent knows everything. It's it's got a really wide lens of what it looks at. And all you're doing here is when you give it semantic models, when you give it images" }
+  - { t: 731, text: "and directed files, you're letting it narrow its focus down to what you want. And it it brings the expectation to what it will build closer to what's in your mind. And a lot of" }
+  - { t: 742, text: "this is when I when I feel I'm working with agents about it's about narrowing its focus, still letting it do its creative thing, but narrowing the focus down to what we want it to build, which is" }
+  - { t: 752, text: "awesome. Yeah. Exactly. I I I the the way that this mindset shifted for me was I started thinking about it in maybe a weird way but empathy towards the agent of" }
+  - { t: 764, text: "let's think of them as if it was me coming out of school and someone asked me to prepare a report. If they gave me a one-s sentence description of what they wanted, I would" }
+  - { t: 775, text: "be stressed out. I would try to find I would make a bunch of assumptions that were probably wrong, ? I'd have to go back to them and they'd say, \", I want it this way and that way.\" , if you think about the agent" }
+  - { t: 786, text: "as, , a new employee who also happens to know everything and can do anything that you want it to, ? All you have to do is provide it the prompts, guidance, etc. for it to get" }
+  - { t: 798, text: "there. , and the more direction you can provide it upront for what you're looking for, the the higher likelihood is that it will achieve what you're trying to achieve. Whereas, if you leave it more" }
+  - { t: 809, text: "vague, you might be wowed by the result just by the fact that agents can do awesome things. , but you won't necessarily be able to judge if that's what you're looking for because you don't know what you're" }
+  - { t: 819, text: "looking for yet if you haven't thought through it. And that's fine, too. I use that for agents. I I explore with agents and I brainstorm and say, \"Yeah, what if what would it look if I did this and say, oh, I don't want" }
+  - { t: 829, text: "that and I want something else.\" And that's fine, too. But if you're trying to optimize your token spend, trying to get to the end result, ? put put in the work to decide what you were looking for and" }
+  - { t: 839, text: "then give that work to the agent and the direction and you'll see a lot better results. , another thing I just want to highlight before I hit submit here is we have this picker. ," }
+  - { t: 850, text: "the model picker is set to auto. I expect this to change. , we left this on auto as a just a first shot here. But if you turn off auto," }
+  - { t: 860, text: "you're allowed to pick and you can pick any of your models that are supported by pilot. . , for example, I'm , \"Hey, I want to go ahead and use" }
+  - { t: 870, text: "let's see, I Gemini 4 Neon and rocking .\" Yeah. really, as long as within your GitHub copilot license, it's provided as" }
+  - { t: 881, text: "an option, you can choose, which brings me to the next point. really good. Yeah. , it's only built on GitHub Copilot. Yes. Obviously, we're Microsoft. I use GitHub" }
+  - { t: 892, text: "Copilot all the time. I really enjoy the fact that I can choose different models, ? If people are saying , \"Oh, Astra came out and Astra can do this great thing. I can just switch it over" }
+  - { t: 902, text: "and try it immediately.\" That's fantastic. And we're really excited for that experience. But we've also heard feedback that, , hey, I don't have GitHub Copilot. My organization" }
+  - { t: 912, text: "uses this other AI provider, whatever it ends up being, whether it's cloud code, codecs, etc. , and we're looking at opening the options here for other" }
+  - { t: 923, text: "token providers, including hopefully using other Microsoft products. I don't have anything to announce here yet, but that's fine. again, if you this idea, I would say" }
+  - { t: 933, text: "make sure you go give ideas. the the key call out here is if you want to see this program work with non GitHub copilot other options, please go to ideas.fabric.com, fabric.com. Put" }
+  - { t: 944, text: "your vote in there because it really helps the team direct their energy on to what's the next big thing they're going to produce here. And my opinion here, it's it's important that this is supported. , I'm putting my my" }
+  - { t: 955, text: "ideas there. I'll go get the ideas link. I'll put it in the chat window, but make sure you go give your feedback there directly. That way, Stephen and team can bring it back to leadership and say, \"Look, we've got a lot of interest" }
+  - { t: 964, text: "in this area.\" That helps you make the case to go build out that feature inside the product. Yeah. Exactly. Exactly. And , we want to make it a a place one a great" }
+  - { t: 976, text: "place to build fabric apps. maybe the best place to build fabric apps. And in order to do that, we want to allow for, , a bring your own tokens wherever that is, ? Our vision with" }
+  - { t: 987, text: "this is can we allow for anyone to create a fabric app and how what are the barriers that prevent people from building fabric apps? Some people don't have access to coding" }
+  - { t: 997, text: "agents, ? And they that's a non-starter. If you don't have a coding agent and you don't know TypeScript, you can't really build a fabric app. , and this is one way to do that. And hopefully even if you don't have, you" }
+  - { t: 1008, text: "know, a Cloud Code, Codeex, or even GitHub Copilot, we're going to offer, , other options in the future. stay tuned there. I'm really excited for what we have in store." }
+  - { t: 1019, text: "I have a comment here real quick. I want to call because I know you're doing this part here. Yeah. , someone made a comment that said, \"Look, you can start with GitHub Cop-ilot because this is being built in a folder" }
+  - { t: 1029, text: "and I think that you're maybe you're going to highlight where this is getting saved.\" , this is different than desktop where we build a a single PBX file. here you're able to determine where" }
+  - { t: 1040, text: "does the folder get generated that you put all the files in. And thank you comment noting that you could start with this and you could start with the folder and" }
+  - { t: 1051, text: "then you can open said folder inside your favorite code editor whatever that may be. Mine is VS code and then you have access to any of the other agents you would want or if you wanted to have if you had other coding" }
+  - { t: 1061, text: "agent you wanted to use there you could pick from there as . is that is that a a fair statement as ? this is the starting experience and that we have a folder of files, we can then extend it to other providers" }
+  - { t: 1073, text: "if need be. Yeah. Exactly. Exactly. And for more advanced use cases, , if you want to, for example, store your code in GitHub or anything that ," }
+  - { t: 1083, text: "it's not supported in our product. That is something we're looking at, but there's nothing that prevents you from opening it in VS Code. , and we have a button to do that. I can I'll go ahead and hit submit on the prompt" }
+  - { t: 1094, text: "here. I renamed the application. It is stored in my local local file. We'll show in a minute. if let's see if it'll open this" }
+  - { t: 1104, text: "for me. Let it chew here for a bit. My other windows while we talk about things. Really? There's Yeah, there's a PowerBI desktop for app folder. I have a lot of apps. I've tried to break it a lot. see that [laughter]" }
+  - { t: 1114, text: "you've been doing quite a bit of testing. Yeah, let's try to see anyway. Yeah. and this doesn't really long file name doesn't break. [laughter] Exactly. Exactly." }
+  - { t: 1124, text: "yeah. anyway, you can open these folders in any file editing software anywhere. Ruby, for example, if you're" }
+  - { t: 1134, text: "Romano, it's super known. Exactly. And he loves he loves the hosted GitHub co-pilot experience. he puts it into GitHub, uses the hosted GitHub co-pilot, nothing's wrong." }
+  - { t: 1145, text: "Dude, I'm on board with the GitHubs. I know. It's awesome. yeah, really there's, , the the world's your oyster here. , and as we're thinking about this or I just" }
+  - { t: 1155, text: "wanted to highlight project is scaffolding. if you were to do this outside of the experience here, there's specific commands that you could run in a terminal to get this to run. , you" }
+  - { t: 1166, text: "know, you're familiar with the Rayfin CLI. I know you are, but many of the analysts are not, ? And they don't have that experience. it's can we take care of all of that for you and host the agent as it's" }
+  - { t: 1178, text: "running. , and I will say as , we know this process takes time today. , something we're running evals on and constantly trying to optimize for. , I would" }
+  - { t: 1189, text: "expect to see this even faster, ? The five minutes to wow is historically a very important thing for PowerBI and I think that's continuing to be important for us and we'll start we'll I think we'll have more to show" }
+  - { t: 1200, text: "here for making this a faster experience as . But you can see that the the code in the background has started to run, the agent is starting to" }
+  - { t: 1210, text: "explore our semantic model and starting to run through and start to build this application. it'll start doing that for us. you know I can go do other things. I can" }
+  - { t: 1221, text: "I can go away from this completely and it'll start just spinning here. podcast with Mike, all all the fun [laughter] things just a lot more fun things, ," }
+  - { t: 1231, text: "talking to Mike. Yeah. Other things. [laughter] And you'll notice here what what you see here is you're looking a live preview. some of the stuff on the lefth hand side. you gave it a prompt that said, \"Hey, look, I want to use this semantic model to go do" }
+  - { t: 1242, text: "something with some data, ? It just stubbed out what it was and the preview window here just showed up the dummy version. this is the hello world version.\" And the agent's" }
+  - { t: 1252, text: "still chewing. it's it's going to iteratively and this is one of the things I think is really neat about this is the agent can see that preview window as as you can see the window. Yeah." }
+  - { t: 1264, text: "you and the agent have the same context to what is being built, what is in the app. And that's one of the really major useful pieces here. And I think Stephen, you're going to go into a lot of other" }
+  - { t: 1274, text: "really cool things we can also do here with within this once it gets built here as . Yeah, exactly. And maybe I can open an existing application that might be a little bit" }
+  - { t: 1284, text: "faster here. But the the nice thing here is that the agent because it is you said there is this preview here in the window. Nothing has been deployed to a workspace" }
+  - { t: 1295, text: "yet and it can connect to a semantic model without being deployed. If you're familiar with the fabric app experience, previously in order to show a preview, you had to, , deploy" }
+  - { t: 1305, text: "into the workspace. Yes. Which feels pretty foreign for PowerBI users who are used to PowerBI desktop where I can do all my explorations on my own machine and when I'm ready, I can publish that" }
+  - { t: 1316, text: "out to the rest of the world. Yeah, it's self-contained . But , that doesn't really work with fabric apps. It's a different mode, I guess. Exactly. But with this, local preview is really important" }
+  - { t: 1327, text: "for us. that's something we'll continue to enhance as . question around that. Yeah, I'm going to ask one more quick question around that. Someone was maybe chatting here in the window." }
+  - { t: 1338, text: "local versus non-local. You're doing everything here locally on on your computer here and it's and it's building things out. when this is done maybe you can describe a little bit" }
+  - { t: 1348, text: "we're familiar with PowerBI desktop being a PBX file. for those who are with from the PowerBI community, the PBX file expands into a PowerBI project file which has other things the" }
+  - { t: 1358, text: "definition of the report, the definition of the semantic model. in in essence, the desktop builds two things, the semantic model and the report all at once. Yep. from here and know we talked about" }
+  - { t: 1369, text: "the list of files and bundles of files that it's doing. are the what is packaged from that bundle? Does it have a specific build folder that it's pulling from?" }
+  - { t: 1379, text: "And I know it's not setting the entire project can you give a little bit more indication about what is it doing when you publish maybe while we're waiting here? Yeah. Yeah, that's a good a good qu or a good point here. when we" }
+  - { t: 1391, text: "maybe it'll be easiest if we show the the folder here. this is the folder. Sorry, I just went up to the top and clicked on, , the app that we created. This app that gets created" }
+  - { t: 1402, text: "on and maybe I can make this a little bit bigger if I guess it's still pretty small. I apologize for that. But there's a bunch of these different files that get get in" }
+  - { t: 1412, text: "here, including this src file and or for those of you who are familiar, there's the source file. when you publish the publish command under the hood, the" }
+  - { t: 1423, text: "application is still using the RAF CLI if you're familiar with that. But if you don't, don't worry about it. You don't need to know. This is behind the scenes. , but it looks at all of the code in this source folder and it will" }
+  - { t: 1434, text: "look at, , your different app files, different expert, , expertise and expectations and then it'll look at your rayfin information and your rayfin config. this rayfin.yaml will contain" }
+  - { t: 1445, text: "information about your project. It looks at all of these files and then builds. it takes all of these files, all the typescript, everything, compiles it down into a single built package and then" }
+  - { t: 1456, text: "deploys that built package into the service. Correct. when you then go to fabric.com or powerbi.com and you open the fabric or you open the app" }
+  - { t: 1467, text: "you'll that app is that built package. it doesn't store your full source code not the entire folder is stored there yet. it's really just saying this tiny built package that" }
+  - { t: 1479, text: "everything is needed in order to run in the service that all gets compiled down into a very efficient way that is hosted deployed all of that to be" }
+  - { t: 1489, text: "able to run your app. when you run it inside of your website on the URL that gets rendered all of that is contained. that is all handled by hitting publish. all of that's handled and" }
+  - { t: 1500, text: "abstracted away for the user. Love it. good. Sorry I hope we stalled enough. it to get it think it's still thinking. [laughter] Come on, get it done, man. Yeah, it it it does a lot of" }
+  - { t: 1510, text: "we have a bunch of DAX queries that it's it's evaluating it's checking it out. It looks it's created a bunch of these. , it wrote DAX measures" }
+  - { t: 1520, text: "for a bunch of the visuals that it's going to create and then it's a couple of highlight. You have a real This is a really elegant I I the the Yeah. , I the architecture you have here. that" }
+  - { t: 1531, text: "the design of this the chat window is really elegant. And then other things here I just want to highlight if you want to know what the agent is doing any of these little actions or tool calls" }
+  - { t: 1541, text: "that it's doing it's bundling the entire tool call into a little collapsible window. I didn't see that at first and I was I wonder what it's doing and I had to plug it. But once you hover you can then expand any one of" }
+  - { t: 1552, text: "these slicer for regions category breakdown it's then going to give you all the code that it's doing. And I think the important thing here is the community in general whenever I talk" }
+  - { t: 1562, text: "about let's build apps let's build things with semantic models and AI everyone's I don't want to what DAX is it building this is part of your responsibility as the" }
+  - { t: 1572, text: "developer here Yes, you are building reports with agents, but it's important that you go through and, it the agent will do a really good job at getting you started" }
+  - { t: 1582, text: "and. , I have found really good advantages, and I'm sure the Microsoft team is very aware of if you give things DAX patterns from SQLBI to your agent and say, \"Hey," }
+  - { t: 1592, text: "look, we're only building measures this way,\" agents are extremely good at following examples. And if you give it good examples from open- source materials you find on the web or other" }
+  - { t: 1602, text: "articles you want it to follow, it will follow them really, really . And again, cautionary tale, you as the developer are still responsible for the" }
+  - { t: 1613, text: "product that this app produces. If you don't understand it, ask the agent. It knows what it built. It can explain it to you. Explain something you're you don't agree with. And you have the responsibility to" }
+  - { t: 1623, text: "adjust it and and tweak it. But all of the things you could should care about are listed in those little expandable actions, I guess I would call them. Is that how you refer to them?" }
+  - { t: 1635, text: "Yeah. Officially, it's chain of thought of what the agent is thinking, what is it calling. , but yeah, those little expandable actions or slicers," }
+  - { t: 1645, text: "? And this might look scary and if you're , I really want to look at the DAX myself. , I would recommend clicking on there's a open in VS Code window. Let's see if this" }
+  - { t: 1657, text: "opens here. Perfect. , if we come in, there's different queries that I can look at. and this is typically something you would do after you have the" }
+  - { t: 1667, text: "visuals or anything that, but you can go through the DAX. Itself, of the different queries that it's running is this optimized? Is this something" }
+  - { t: 1677, text: "that I'm familiar with? and I will say, for those of you who are, really into agentic DAX writing, , the latest MAI models have," }
+  - { t: 1690, text: "they've worked with some of our architects inside of PowerBI to be trained. on DAX creation and DAX you should see yeah" }
+  - { t: 1700, text: "that improvement. That would be huge. Yeah. Yeah. , Jeffrey Wang is the lead architect on DAX for us and he's love Jeffrey. He's smart. ," }
+  - { t: 1710, text: "creates the whole thing. Yeah. It's great. Oh, that's awesome. Exactly. , he's been directly involved with that team. , you should see code and AI code too. those ones you should" }
+  - { t: 1721, text: "see some better DAXs create. but yeah, you're still able to view that, but a lot of people either don't have VS Code or they're , intimidated by VS Code. and we're looking at" }
+  - { t: 1734, text: "different ways to make it a lot easier to say, , can I see the DAX next to the visual, ? and in the two panes. And with that, maybe we'll jump into the" }
+  - { t: 1746, text: "I'm going to go ahead and jump. Let's open this one. I'm going to replace the thing that we're building just we have a a project here. for any project that" }
+  - { t: 1756, text: "you've created, you can reopen that project. Same thing with PowerBI with opening a report, you can open that project and it will open the preview for you . it's" }
+  - { t: 1767, text: "looking at all of the code that I have and it's starting that preview and it's starting it such that I can then ask an agent to make changes" }
+  - { t: 1777, text: "from that same code. very common in the process of I build my app, I publish it out, I get feedback from my team, I can come back to the app, ask" }
+  - { t: 1788, text: "Copilot to make changes and then publish it. here it's a very basic sales performance dashboard. I do this some people are , \"Oh, why don't you show me the really cool stuff you can build?\" Honestly, the community has" }
+  - { t: 1800, text: "built really awesome things. If you go on to LinkedIn and type fabric app sample or example, or anywhere tons, it's amazing. It's amazing. Even the games that you were saying," }
+  - { t: 1810, text: "? I I would definitely do that. my I almost purposely show boring demos here. But here we have this edit pane. I" }
+  - { t: 1820, text: "want to say just to highlight some of this. can you minimize the the chat window just for we get a little bit larger view? Let's just go ahead and do that. if we minimize the the chat window and and" }
+  - { t: 1830, text: "let me I'm going to minimize the design window for . because I want to highlight something. If I have if I'm in the edit pane and I click this, ? let's say we're going" }
+  - { t: 1840, text: "through the scenario I was just talking about and I say, \"Hey, this total visual.\" You'll see this total sales sales amount is pinned here. this attaches it to the" }
+  - { t: 1852, text: "model or to the agent. , the agent knows exactly what I'm referring to. If you don't have this experience or if you haven't used it in GitHub Copilot or some of these other ones, you have to describe, , the visual that" }
+  - { t: 1863, text: "says total sales in the top left corner. many extra words. Yeah, exactly. I can say this is the point earlier I was making though. This is but this is narrowing the agent's focus to what you care about. if you want a" }
+  - { t: 1874, text: "specific change to a very specific page and the thing you didn't quite highlight here that I think is really relevant when you put your cursor over on the page it was select see how" }
+  - { t: 1885, text: "there's a little box around things. that box is telling you if you want to select the visual or above there you put your cursor in the very middle you see the box" }
+  - { t: 1895, text: "appeared around all the items and you can click in there. it's saying look the card group is a single group and you can highlight that as . it's really important to" }
+  - { t: 1905, text: "know the interaction that the app is there you have a pointandclick attention focus which goes to the chat window and then you could submit your your changes there directly which is" }
+  - { t: 1916, text: "phenomenal by the way this is this is if you're building web apps without this it's 10 times harder. Yeah, because you have you're not sure that the agent knows exactly what you're" }
+  - { t: 1927, text: "talking about. You have to you have to type it out and correct we want this experience of a person working with an agent to be as fluid as seamless as possible." }
+  - { t: 1937, text: "and this just table stakes in our view of can we make it that you can tell the agent exactly what you're looking at without having to describe exactly what you're" }
+  - { t: 1947, text: "looking at or exactly what you want. , and really I said you know you can ask what is the DAX behind this visual and it's it's going through and it will show me say" }
+  - { t: 1958, text: "total sales uses this DAX and I can ask it to make changes to that DAX anything directly from the chat. I would say honestly this is a fine experience best case if we and we'll" }
+  - { t: 1970, text: "maybe this is a good expansion into the design pane. , best case in my opinion is if we then highlighted the DAX over in a different view and we make it more deterministic and automatic you" }
+  - { t: 1981, text: "don't even have to ask co-pilot. It's just there. Sure. and and something I want to highlight with this as and maybe I've said highlight a lot but the" }
+  - { t: 1991, text: "the the way that we architected this is independent of PowerBI desktop. And why is that important? The reason why that's important is because one, we we don't" }
+  - { t: 2002, text: "have to ship every month. , PowerBI desktop has a monthly cadence and a lot of businesses, our customers have built expectations around that monthly cadence release. , and we we" }
+  - { t: 2013, text: "have a lot of there's a lot of pros to that. But on the downside, you can't release as many new features or updates as fast as the team can build them. and for us, we've built a" }
+  - { t: 2025, text: "separate application here which allows us to be more flexible. potentially support more different types of OSS one day. , and just allow us Yeah. No, no official" }
+  - { t: 2036, text: "announcements, but ideas.fabric.com. I'll give you the link. The links in the description if you want to build this on your Mac or your Omachi, which is one thing that I'm really exploring . ." }
+  - { t: 2046, text: "Oh, really? You're into? Yeah. Nice, dude. I'm telling you, I I've been just starting to dabble with it. It's blowing my mind how fast things are evolving there. Anyway, sorry, keep going. I" }
+  - { t: 2056, text: "didn't mean to. I the I the look and feel of for sure. I haven't built it myself, but I love the design language that it uses. It's a weekend project and you have to" }
+  - { t: 2067, text: "do it. [laughter] It's on It's on the list of weekend projects . All of my weekend projects are fabric apps, but that's Oh, that's good. . Keep keep doing that, too. Yeah," }
+  - { t: 2078, text: "as . [laughter] there is you I'll be honest, I think we have a lot of ground to improve here on the edit experience, but again, our vision" }
+  - { t: 2088, text: "is that you should be able to do things rather cheaply that you don't have to rely on the agent for. , for example, let's say I don't this sales performance," }
+  - { t: 2098, text: "? sales performance seems kind of let's just say metrics, ? I can type in, make that change, and then that gets saved to the file, the actual code. ," }
+  - { t: 2110, text: "behind the scenes, we're doing the translation between what you see, what you're typing to the No tokens used. No tokens used. . Exactly. No tokens used. , you don't have to burn" }
+  - { t: 2120, text: "tokens to ask it to just to change a title from something. That's silly. That's silly. Exactly. , we want to we want to continue you'll see more and more investment here. same thing we" }
+  - { t: 2131, text: "have our first attempt at this, which will improve. , we have different themes you can choose, it'll make some broader changes to the the" }
+  - { t: 2141, text: "agent. I would say this is more of a take this as a directional approach that we're going, rather than our final state vision for what we see this as. We're getting more of the" }
+  - { t: 2151, text: "actual PowerBI visuals folks involved, Zoe and some of these other, , , PMs that have done awesome work for PowerBI visuals. John, John Sandman, who's on our team, ," }
+  - { t: 2162, text: "he's getting more involved in this as . You may have seen some of his example apps, but we'll start to see more more investment here. But you can change the font, you can change some of" }
+  - { t: 2172, text: "the let's say scale here if I wanted to make things slightly bigger or slightly smaller I can fit more on the screen. you can you can do this as . And also one thing I want" }
+  - { t: 2182, text: "to highlight that maybe folks didn't catch, ? If I resize this pane, ? it naturally realigns or readjusts" }
+  - { t: 2192, text: "and it should be more mobile friendly. for those of you who are familiar with PowerBI desktop for for mobile you or not PowerBI desktop for mobile but PowerBI mobile you" }
+  - { t: 2203, text: "could still open that or in a browser in the mobile as . correct it's responsive. , in the web world, you'd call that's a responsive design, ? It automatically shrinks and changes the" }
+  - { t: 2213, text: "divs and the size of the page that it optimizes for it it section there. This is amazing. Exactly. And again, if I if I'm trying to see, , I can go back into" }
+  - { t: 2224, text: "this view mode to see what my end users would see, ? I can see dark mode, light mode, , there's different visuals, slicers, etc. I get a bunch of these, \"show as a table\"" }
+  - { t: 2235, text: "by default, , or copy visual things, where we saw that an agent wasn't necessarily thinking about to add for, these PowerBI features that many folks are familiar with, ?" }
+  - { t: 2247, text: "\"show as table,\" , that wasn't necessarily the first thing on an agent's mind when it was trying to visualize data. , we've tried to make more of that out of the box experience even better, . And I will" }
+  - { t: 2258, text: "say, our components , everything you see here, is an opinionated default, but if you wanted to bring your own components say you have your own component library you know, you could have Copilot build on" }
+  - { t: 2269, text: "top of that as . yeah, really just if you go back to the edit mode again, I want to just highlight those knobs one more time. , there's other tools that have done a very similar pattern here." }
+  - { t: 2280, text: "This is across the board. I really the idea of rounded corners or not. I think that's really cool that you can just change that one setting and globally it adjusts it. It's it's, , hey," }
+  - { t: 2290, text: "here's the CSS for the entire page. Exactly. , you can just adjust it all at once. , I love this. I'm going to keep encouraging this as . I have to ask because I'm the theme guy" }
+  - { t: 2300, text: "in general. I got to ask, are you going to have some spec around what themes are going to look ? Because I would love to help build a tool to help you theme and componentize all this crap and build" }
+  - { t: 2312, text: "a library of these things that you can just land and load. , is is that a thought that you're thinking about? Is that is that where you're kind of direct directionally going? Yeah, I think I think we're open to" }
+  - { t: 2323, text: "different feedback in different directions here. The way that we've thought about it, at least , if you're an organization and you say, \"Hey, I have this specific color palette that my organization uses or this" }
+  - { t: 2335, text: "specific component library, ?\" the really the answer for that is you can go here, upload whatever component direction or design that you want and" }
+  - { t: 2345, text: "then have Copilot adhere to that. I would say that's a that's an experience. , we have different ideas for how to make this" }
+  - { t: 2356, text: "not necessarily governance- wise. I think some people are I only want to be able to build apps that look this way. I I don't know if that's an easy problem to solve. Maybe there's some things we can do there, but I as" }
+  - { t: 2367, text: "always , , go to the ideas portal and submit them, but or Mike, you can send me a message. I'm obviously all ears for any of your ideas. , what I'm going to do is I'm going to send you a message after I go to the community" }
+  - { t: 2378, text: "and put my comments down of what I want to build and that way you have double link to this. , I'm writing It's funny you mentioned that because I'm writing a little list of , , I want this, I want that." }
+  - { t: 2387, text: "I'm making my little menu of things I want already. , for the community who's involved here, , I will make sure that I get these ideas on the community. I will share the links out in" }
+  - { t: 2397, text: "the comments or in the description of this video as after I make them. And that way, if you these features that we're talking about or things that you would to see the team invest in, I would encourage you to go to the" }
+  - { t: 2407, text: "description, make sure you click on the ideas, upvote them in the community, , and give your feedback as . That way, Stephen and team can then take this consideration back to his team and they" }
+  - { t: 2417, text: "can decide what what to build next. This is amazing. Yeah, thank you much, Mike. We're really excited to share it. Last thing I would say, or maybe one of the last things, is once you're done, you can click and publish and publish to any of" }
+  - { t: 2429, text: "the workspaces. including any pro workspaces. here I have a very I was gonna ask you about that. Yeah, that's good. Yep. this says you have to" }
+  - { t: 2439, text: "update and really Copilot can handle this update for you, but and the latest this is the case because I had this app created I think weeks ago previously." }
+  - { t: 2450, text: "it it was created with a version that didn't support pro. if we have copilot copilot should fix it. But in any case, you can support and today worldwide it's supported. you can" }
+  - { t: 2461, text: "publish these applications to your pro workspaces. this is really important. I want to I want to double down on this point. I have a couple question two questions here and then I have a point. the point is this is wonderful. The fact that we can" }
+  - { t: 2472, text: "get the fact that a pro let me just licensing things here. It's always confusing. there's three major areas of licensing that we as users care about. We care about the pro user the" }
+  - { t: 2483, text: "creators. We care about the premium per user, which is the premium, some of the premium features we get a little bit more with premium users, bigger models, other things that. And we care about fabric capacities. That's the F0" }
+  - { t: 2494, text: "all the way up through all the F higher numbers as . And in all three of those scenarios, every single one of them will allow you to build a Rayfin or a fabric fabric app or PowerBI app. ," }
+  - { t: 2506, text: "I guess in this case, a PowerBI app and you can deploy the app into any workspace supported by any licensing. The only one this is not supported by is" }
+  - { t: 2516, text: "the free user. The free user is the only one I think that's excluded from this currently, which is fine. I'm with that's not a big deal to me. , the thing here I'll also point out, I just have a question really quick." }
+  - { t: 2526, text: "Yeah. Does what you connect to matter when you publish to a pro workspace? , for example, if you're trying and I know this is a Rayfin question for me specifically" }
+  - { t: 2538, text: "allows you to have these things Azure function or Fabric functions, userdefined functions; you can have a Fabric SQL database, you can build with Horizon DB inside Fabric, and that" }
+  - { t: 2550, text: "can also be part of Rayfin. , I'm assuming any Fabric artifact would not be supported in publishing the Fabric artifact into the Pro workspace" }
+  - { t: 2561, text: "however. However, I do think you could consume those artifacts in the Pro workspace, but in a the , the Fabric item has to live in a Fabric" }
+  - { t: 2572, text: "workspace. , I have a fabric SQL database in a fabric workspace. This pro user could talk to that database. Is that a a fair statement?" }
+  - { t: 2582, text: "a couple things with pro workspaces or apps sorry apps that are hosted in pro workspaces can have up to one gigabyte of the horizon DB storage." }
+  - { t: 2592, text: "Oh wow. You can have a rayfin managed or a fabric app database as part of this pro pro. I did not know that. That's that's excellent great apps and pro workspaces" }
+  - { t: 2603, text: "can connect to semantic models and have up to a gigabyte of database which doesn't sound a lot but for that's a lot. It's a lot. It's a lot. , you could do a lot" }
+  - { t: 2614, text: "of things with a gigabyte of database storage. , that's cool. And that means that means rightback works then. that means you can do the app can then, , you this is wow, I didn't know that. this is really exciting to me" }
+  - { t: 2625, text: "because this means you can build your app, have people go into the app, see real data. From that real data, you can say update, modify, change, and you get Oh, this is way better than translytical already." }
+  - { t: 2636, text: "Yeah, you can already tell to build what you want and it just writes the data back to the to the database and then it's it can be then used immediately in the app as . It's awesome. Love that. Exactly. Exactly. And that's that was" }
+  - { t: 2646, text: "one of the things we were most excited about was bringing that database support for pro workspaces. I will say in this local preview because" }
+  - { t: 2656, text: "the database is remote, we can't do any of the local preview for rightback scenarios. Yes, that's something we're thinking we're working on. But you can still build apps that have" }
+  - { t: 2666, text: "rightback. But in order to test, validate, etc., you just deploy to that workspace and then you can validate it. But other other fabric features that are supported by Rayfen or fabric apps today" }
+  - { t: 2679, text: "are not supported in the pro workspace. for example, if you define functions as part of your fabric app, you can't deploy that to a pro workspace because it can't create that function." }
+  - { t: 2690, text: "Makes sense in the work. This is and this is my point. I was kind of trying to make here is when you look at the landscape of what apps can do and what you're building in the apps, there are specific" }
+  - { t: 2701, text: "fabric related elements that you would be building, those still have to stay in fabric, ? Anything that's not that and it sounds it's really good. Yeah. Horizon DB" }
+  - { t: 2711, text: "semantic models and your app if it's self-contained around those areas. Yeah. 100% this is a great place to use this. Exactly. And just to get into this nitty-gritty part here is in order" }
+  - { t: 2723, text: "to build an app, you need to have build permissions or higher on the semantic model. But in order to consume an app based on the semantic model in the same way you needed read permissions on the" }
+  - { t: 2733, text: "model, you need the same read permissions on the model for those types of apps to consume the app. if you built an app, shared it with me, as long as I had read permissions on that semantic model, I'd be good to" }
+  - { t: 2744, text: "go. Yeah, this is another really key point to call out here because Microsoft has made security inside the workspace an onion. not, but you mean you don't have to give the idea" }
+  - { t: 2754, text: "here is you don't need to give permissions to the entire workspace just to share the app. That's not what's required here. And that's in my opinion here that's best practice is to not just start giving people workspaces all over the place." }
+  - { t: 2765, text: "if you're building an intentional app to do a very specific thing, give access to the semantic model directly, and then that user can then use build. And I believe when you publish, and" }
+  - { t: 2776, text: "there's a... during the sharing experience I was just doing this recently you can share the ability for the users to be able to get that permission at the" }
+  - { t: 2786, text: "semantic model level. , if you have a report, it's getting published, it's via the the share experience, during that shared window, it'll automatically add" }
+  - { t: 2796, text: "the permissions as needed to just the models you're not oversharing the workspace. Yep. Exactly. , I I I think there's a lot of , we'll" }
+  - { t: 2806, text: "continue to refine and the fabric app team is really focused on making governance a lot easier for apps there as . , I'm excited to see what we build, what Fabric Apps" }
+  - { t: 2818, text: "team builds, and and honestly what the community builds. , yes, I've already been blown away with what people have built. my favorite example that I got yesterday," }
+  - { t: 2828, text: "maybe not my favorite example, but most recent recency bias here. engineering manager we had our own hackathon internally and our we have an engineering manager who has two sons" }
+  - { t: 2838, text: "really into hockey and we built a VR app that will replay take in a scene a video and then" }
+  - { t: 2848, text: "recreate that scene in VR and it's all done by fabric apps. Yeah, it's it was incredible. Insane the stuff that people are building is just phen. . , another" }
+  - { t: 2858, text: "thing I'm going to put here as , there is a fabric apps gallery. There's 495 posts of individuals. They're doing a challenge . , if you I'm going to also shamelessly promote this." }
+  - { t: 2869, text: "They're doing the 12 days of fabric apps. There's a ton of 3D stuff. There's a ton of reports. There's a lot of calendar items. There's just a ton of really cool things. There's a lot to browse through. , what I will say is" }
+  - { t: 2880, text: "there's even some games. There's one who made a reindeer game on here as already on the no homepage. Please, please, please go check this out. Again, I think one of these things that I'm seeing from fabric apps in general is" }
+  - { t: 2892, text: "our ambition of what we can build just went up 10x. we thought we could build some of these things in PowerBI desktop and it took a PhD and figuring all" }
+  - { t: 2903, text: "these things out. I remember watching Phil Seymark build sudoku inside PowerBI desktop this is I don't even understand what you're doing. It's [laughter] how do you it just was wild." }
+  - { t: 2914, text: "it can be done, but it took a lot of effort to really hack the semantic model to get what you want. But with full web development at your disposal, you" }
+  - { t: 2924, text: "can build anything. And then the best part is agents are making this accessible to everyday users. You just need an idea of what you want to build. and you can create whatever you want." }
+  - { t: 2935, text: "The last maybe key here, and I think Stephen, you're going to , you know, resonate with this one really is there is a new skill we need to learn here. We need to learn a new skill around what do we need to say" }
+  - { t: 2948, text: "to an agent to get what we think into something that the agent can build for us. And there's a there's a new a net new skill here as as we as we work with agents, as we build with prompts." }
+  - { t: 2960, text: "There's a new skill set that's developing where we as developers of of of BI as an assets just need to up the bar a little bit. just take it up a notch, get a" }
+  - { t: 2971, text: "little bit better at where we're building. because when we take that next level of effort, we really can advance what's happening at the" }
+  - { t: 2982, text: "the agent level. We get a much better output, much closer to what we want. And I think that's the new skill we're learning is we're still building BI. We're still doing all these great things, but our level of" }
+  - { t: 2993, text: "describing product requirements, building pre-assets and images, getting that that design focused out first. Your taste will really matter here to make" }
+  - { t: 3003, text: "these things amazing. Yeah. And I I totally agree with that. And honestly, I see it as an extension of many of the existing analysts that we have in" }
+  - { t: 3013, text: "PowerBI desktop and PowerBI in general. taking that skill of what business question, what answer, what am I what are the people trying to get from this report" }
+  - { t: 3024, text: "that I'm building, ? And not, you're not necessarily only creating reports; maybe you're creating other applications. But that question of \"what am I trying to achieve, what do my" }
+  - { t: 3035, text: "users think,\" ? You start to think more a product manager, and maybe I'm just a product manager thinking manager is good, but. no you're doing the thing this is yeah exactly you start to think" }
+  - { t: 3045, text: "about those things and then how do you achieve that and honestly the easiest way to get started I wouldn't try to overanalyze and say oh this is the I have to" }
+  - { t: 3056, text: "do it this way or that way just pick a way if it's, \"Oh, I want to try uploading a spec with a markdown,\" and yeah, trying to give a thing to an" }
+  - { t: 3066, text: "agent, or, \"I want to try and mock it out in Canva or Figma and then give this screenshot,\" , try those things out, and you'll start to get, , one:" }
+  - { t: 3076, text: "how does your mind work? How do you understand? And then the models that you choose, ? You can choose different models and again plug for GitHub copilot for choosing different models. You can" }
+  - { t: 3086, text: "try those different models and then say for this model it really likes you know this type of thing and that can really only come from repetition and your own trying and what makes" }
+  - { t: 3098, text: "sense for you and what you're trying to accomplish. I love that. all Stephen I I we've gone over a little bit of time. I apologize. I'm keeping you late for your next meeting. Your manager is going to be , \"What the heck are you" }
+  - { t: 3107, text: "doing?\" You're , \"I'm talking with Mike. We're just having fun and laughing on on podcast.\" , , for those of you who hung around for the whole episode, thank you much for showing up. We really appreciate, , the demo here," }
+  - { t: 3117, text: "Stephen. Thank you much. This is awesome. I'm really excited to see how this product goes. If you this kind of content, if you what you're seeing here and you want more a monthly update with Stephen and I and going through more of the new features" }
+  - { t: 3128, text: "and what's happening, what people are building, please let us know down in the comments. We really appreciate a thumbs up. It really helps other people find the video. Leave comments, talk about what you want to see us do in the" }
+  - { t: 3138, text: "future. , I look at and read every comment. I will try to respond to everything I can. , make sure that you make that intentional on this video. , and then the hope here is" }
+  - { t: 3148, text: "give us some good feedback. Maybe Stephen, we should meet again in a month. , we'll do another one. And just, , maybe and again, I know it's Christmas time and and things are maybe slowing down, but who knows? You" }
+  - { t: 3158, text: "have some free time. You may experiment some things. , but maybe we should talk again in January time frame and do another demo and just go through what the new features are. This was fun," }
+  - { t: 3168, text: "lightweight, and a lot of good learning. Yeah. Awesome. Always appreciate spending time with you, Mike. , would love to come back in January. I'm excited. Sounds good. , it sounds a date" }
+  - { t: 3178, text: "then. [laughter] Should do it. Deal. Excellent. Thank you all much. And with that, with a tra traditional, , we've been leaving every episode with some fun songs. I will also admit, , I" }
+  - { t: 3189, text: "will put out here on Spotify. We just released our first Christmas album on top of Spotify . the the Christmas album is called Refreshments. you can refresh your" }
+  - { t: 3200, text: "data sets with our Christmas album. We have remixed a lot of Christmas traditional songs into data fun songs. check that out in the description. It's already there in the chat window." }
+  - { t: 3210, text: "this is not that song. We're going to start adding those to our new episodes here very shortly. But thank you all much. Stephen, I appreciate you and we'll leave you with this song. Thank you all." }
+  - { t: 3220, text: "Thanks Mike. Thanks everyone." }
+  - { t: 3275, text: "Heat. Heat. [music]" }
+  - { t: 3300, text: "shipping tables dirty. Ooh," }
+  - { t: 3313, text: "Go clean up clean" }
+  - { t: 3336, text: "[music] Oh," }
+  - { t: 3358, text: "check the road. [music] Clean [music]" }
+  - { t: 3376, text: "fire [music] cold [music] that is not" }
+  - { t: 3386, text: "cleaning. [music] [singing]" }
+  - { t: 3403, text: "King knocking [music] better" }
+  - { t: 3413, text: "coat. [music]" }
+  - { t: 3427, text: "You better feel it." }
+  - { t: 3469, text: "Agent thinking. [music]" }
+
+
+---
+
+## Summary
+
+Stephen Godderidge, a Microsoft product manager focused on Power BI Desktop for Apps, joins Mike to walk through the Ignite release that brings Fabric Apps (originally codenamed Rayfin) directly into Power BI Desktop. The experience removes terminal and Node setup barriers so Power BI analysts can connect published semantic models, attach specification documents or mockups, and prompt an agent to generate interactive web apps with a live preview. Stephen demos how the app project compiles locally from TypeScript and a `rayfin.yaml` config into a compact built package, how analysts can inspect generated DAX and open the project in VS Code, and how the edit pane lets you tweak titles, fonts, and layout without burning AI tokens. They also cover publishing to Power BI Pro workspaces with up to 1 GB of Horizon DB storage for write-back apps, model read permissions versus workspace permissions, and three Fabric Ideas the community can vote on to shape the roadmap.
+
+## Key Takeaways
+
+- ▸ Power BI Desktop for Apps brings Fabric Apps directly to Power BI analysts without requiring a terminal, Node setup, or the Rayfin CLI, while still storing a real local project folder you can open in VS Code at any time.
+- ▸ Grounding an agent in a published semantic model gives it governed business measures and definitions, and attaching markdown specs or mockup screenshots narrows the agent's focus so the generated app matches what you have in mind.
+- ▸ GitHub Copilot powers the initial built-in experience with model selection, and Stephen notes the team is listening to feedback on opening up other AI model providers. Because the project is just a local folder of files, you can also work on it with other coding agents in VS Code.
+- ▸ The built-in edit pane translates direct visual and text edits straight into the underlying code without spending AI tokens, and the app canvas automatically reflows for responsive and mobile-friendly layouts.
+- ▸ Power BI Desktop for Apps ships independently of Power BI Desktop's monthly release cadence so the team can iterate faster. When you publish, the project compiles into a lightweight built package deployed to the service.
+- ▸ Apps can be published to Power BI Pro workspaces and include up to 1 GB of managed Horizon DB storage, enabling read-and-write data apps alongside semantic models. Authors need build permissions on the semantic model, while consumers only need read permissions on the model rather than full workspace access.
+
+## Links
+
+- ▸ [Fabric Idea: Native macOS Experience for Building Power BI Desktop Apps](https://community.fabric.microsoft.com/idea/fbc_ideas/native-macos-experience-for-building-pbi-desktop-apps/5466830?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261209)
+- ▸ [Fabric Idea: Open Up AI Integration to Any Model Provider](https://community.fabric.microsoft.com/idea/fbc_ideas/pbi-desktop-apps-open-up-ai-integration-to-any-model-provider-not-just-github-co/5466831?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261209)
+- ▸ [Fabric Idea: Reusable Enterprise Themes, CSS, and Components](https://community.fabric.microsoft.com/idea/fbc_ideas/pbi-desktop-apps-reusable-enterprise-themes-css-and-components/5466832?utm_source=agentic_thinking&utm_medium=website&utm_campaign=20261209)
